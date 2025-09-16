@@ -6,6 +6,7 @@ export async function generateImage(prompt: string): Promise<{ success: boolean;
   }
 
   const replicateProxy = "https://itp-ima-replicate-proxy.web.app/api/create_n_get";
+  const authToken = ""; // Auth token is optional per docs
   
   const data = {
     model: "black-forest-labs/flux-schnell",
@@ -18,7 +19,7 @@ export async function generateImage(prompt: string): Promise<{ success: boolean;
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      'Authorization': 'Bearer ', // Auth token is optional per docs
+      'Authorization': `Bearer ${authToken}`,
     },
     body: JSON.stringify(data),
   };
@@ -38,6 +39,7 @@ export async function generateImage(prompt: string): Promise<{ success: boolean;
       return { success: false, error: `Image generation failed: ${prediction.error}` };
     }
     
+    // The user's provided code expects the output in `proxy_said.output[0]`
     const imageUrl = prediction.output?.[0];
 
     if (imageUrl) {
