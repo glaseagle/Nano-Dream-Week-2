@@ -48,7 +48,7 @@ export default function NanoDreamPage() {
   const { toast } = useToast();
 
   const handleGenerate = useCallback((prompt: string) => {
-    if (!prompt || !prompt.trim() || !prompt.startsWith('http')) {
+    if (!prompt || !prompt.trim()) {
       toast({
         variant: 'destructive',
         title: 'Empty or Invalid Prompt',
